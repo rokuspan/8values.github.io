@@ -16,6 +16,7 @@ jobs:
         run: |
           mkdir -p apk/app/src/main/java/local/values apk/app/src/main/assets
           rsync -a --exclude=apk --exclude=.git --exclude=.github ./ apk/app/src/main/assets/
+          sed -i '1i <meta name="viewport" content="width=800">' apk/app/src/main/assets/*.html
           cd apk
           cat > settings.gradle <<'EOF'
           pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
@@ -38,7 +39,7 @@ jobs:
           EOF
           cat > app/src/main/AndroidManifest.xml <<'EOF'
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-            <application android:label="8values" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+            <application android:label="8values 2" android:theme="@android:style/Theme.Material.Light.NoActionBar">
               <activity android:name=".MainActivity" android:exported="true"
                   android:configChanges="orientation|screenSize|keyboardHidden">
                 <intent-filter>
@@ -61,7 +62,9 @@ jobs:
               @Override protected void onCreate(Bundle state) {
                   super.onCreate(state);
                   web = new WebView(this);
-                  web.getSettings().setJavaScriptEnabled(true);web.getSettings().setUseWideViewPort(true); web.getSettings().setLoadWithOverviewMode(true);
+                  web.getSettings().setJavaScriptEnabled(true);
+                  web.getSettings().setUseWideViewPort(true);
+                  web.getSettings().setLoadWithOverviewMode(true);
                   web.getSettings().setAllowFileAccess(true);
                   web.setWebViewClient(new WebViewClient());
                   setContentView(web);
